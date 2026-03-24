@@ -1,0 +1,18 @@
+{
+  "validUser": {
+    "username": "admin@test.com",
+    "password": "test123"
+  },
+  "usertest": {
+    "username": "test@test.com",
+    "password": "test123"
+  },
+  "invalidEmail": {
+    "username": "Admin",
+    "password": "234"
+  },
+  "invalidUser": {
+    "username": "Admin@teste.com",
+    "password": "2dwfw34"
+  }
+}

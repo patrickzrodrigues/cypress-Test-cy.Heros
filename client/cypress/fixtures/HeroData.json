@@ -1,0 +1,10 @@
+{
+  "Hero": {
+    "HeroName": "Levi Ackerman",
+    "Price": "1000",
+    "Fans": "2",
+    "Saves": "2000",
+    "Power": "Flying",
+    "image": "/images/levi.jpg"
+  }
+}
