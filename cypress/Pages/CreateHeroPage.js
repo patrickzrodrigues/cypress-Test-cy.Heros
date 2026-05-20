@@ -13,8 +13,9 @@ selectorList() {
       AvatarFile: "[data-cy='avatarFile']",
       SubmitButton: "button.text-white",
       ButtonEditHero: "button.text-sm.undefined[data-cy='pencil']",  
-      ButtonLikeHero: "[data-cy='like']", 
+      ButtonLikeHero: "[data-cy='like']",
       FansDisplay: "[data-cy='fans']",
+      ButtonDeleteHero: "button.text-sm.undefined[data-cy='trash']",
     };
     return selectors;
     }
@@ -34,12 +35,23 @@ selectorList() {
     CheckCards() {
     cy.get(this.selectorList().Herocards).should("contain", "Levi Ackerman")
   }
-likeHero () {
-  cy.get(this.selectorList().ButtonLikeHero)
-    .should('have.length.greaterThan', 7)
-    .eq(7)
+likeHero() {
+  cy.get(this.selectorList().FansDisplay).eq(7).invoke('text').then((initialFans) => {
+    const expected = parseInt(initialFans) + 1;
+    cy.get(this.selectorList().ButtonLikeHero)
+      .should('have.length.greaterThan', 7)
+      .eq(7)
+      .click();
+    cy.get(this.selectorList().FansDisplay).eq(7).should('contain', expected.toString());
+  });
+}
+
+deleteHero() {
+  cy.contains(this.selectorList().Herocards, 'Levi Ackerman')
+    .find(this.selectorList().ButtonDeleteHero)
     .click();
-  cy.get(this.selectorList().FansDisplay).eq(7).should('contain', '3');
+  cy.contains('button', 'Yes').click();
+  cy.contains(this.selectorList().Herocards, 'Levi Ackerman').should('not.exist');
 }
   
 }

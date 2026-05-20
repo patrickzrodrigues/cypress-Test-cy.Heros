@@ -9,6 +9,7 @@ describe('Login cypress Hero test', () => {
   it('Login Success', () => {
     cyheroPage.AccessPage()
     modalLogin.loginWithAnyUser(userData.validUser.username, userData.validUser.password);
+    modalLogin.CheckLoginSuccess();
   })
    it('Login Fail Email', () => {
     cyheroPage.AccessPage()

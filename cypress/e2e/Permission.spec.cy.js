@@ -5,8 +5,8 @@ import userData from '../fixtures/userData.json'
 const modalLogin = new ModalLoginPage()
 const cyheroPage = new CyHeroPage()
 
-describe('Login cypress Hero test', () => {
-  it('Login Success', () => {
+describe('Controle de Permissão (UI)', () => {
+  it('Usuário comum não deve ver botões de editar, deletar e criar herói', () => {
     cyheroPage.AccessPage()
     modalLogin.loginWithAnyUser(userData.usertest.username, userData.usertest.password);
     cyheroPage.CheckButtonEditHero()

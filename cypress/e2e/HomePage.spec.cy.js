@@ -5,8 +5,8 @@ import userData from '../fixtures/userData.json'
 const modalLogin = new ModalLoginPage()
 const cyheroPage = new CyheroPage()
 
-describe('Deve Criar um novo Card de Héroi', () => {
-  it('Varifica Cards', () => {
+describe('Listagem de Heróis', () => {
+  it('Deve exibir a lista de heróis após login', () => {
     cyheroPage.AccessPage()
     modalLogin.loginWithAnyUser(userData.validUser.username, userData.validUser.password);
     cyheroPage.CheckCards()

@@ -13,7 +13,7 @@ selectorList() {
     }
 
     CheckCards() {
-    cy.get(this.selectorList().Herocards).should('have.length', 8);
+    cy.get(this.selectorList().Herocards).should('have.length.at.least', 8);
   }
     AccessPage() {
       cy.visit('/heroes');

@@ -8,11 +8,11 @@
     "password": "test123"
   },
   "invalidEmail": {
-    "username": "Admin",
-    "password": "234"
+    "username": "emailinvalido",
+    "password": "test123"
   },
   "invalidUser": {
-    "username": "Admin@teste.com",
-    "password": "2dwfw34"
+    "username": "naoexiste@test.com",
+    "password": "senhaerrada"
   }
 }

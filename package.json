@@ -32,6 +32,9 @@
     "cypress-file-upload": "^5.0.8",
     "rimraf": "^4.1.0"
   },
+  "overrides": {
+    "@nestjs/common": "^11.1.21"
+  },
   "prisma": {
     "schema": "server/prisma/schema.prisma"
   }

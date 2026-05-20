@@ -6,7 +6,8 @@ selectorList() {
       password: "[data-cy='password']",
       submitLoginButton: "button.undefined.w-full",
       wrongCreadentialAlertEmail: "div.text-red-500",
-       wrongCreadentialAlertUser: "div.text-red-500",
+      wrongCreadentialAlertUser: "div.text-red-500",
+      logoutButton: "button",
     };
     return selectors;
     }
@@ -20,7 +21,10 @@ selectorList() {
     cy.get(this.selectorList().wrongCreadentialAlertEmail).should('contain', 'Email is not valid');
   }
     CheckAccessInvalidUSER() {
-    cy.get(this.selectorList().wrongCreadentialAlertUser ).should('contain', 'Invalid email or password');
+    cy.get(this.selectorList().wrongCreadentialAlertUser).should('contain', 'Invalid email or password');
+  }
+    CheckLoginSuccess() {
+    cy.contains(this.selectorList().logoutButton, 'Logout').should('be.visible');
   }
 }
 export default ModalLoginPage;
