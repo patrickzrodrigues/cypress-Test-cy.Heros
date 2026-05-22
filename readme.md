@@ -1,58 +1,118 @@
-# Cypress Heroes Demo Application
+# Suíte de Testes E2E — Cypress Heroes
 
-This is a demo application that shows how to use Cypress to run end-to-end,
-component, and API tests against an application.
+[![Cypress](https://img.shields.io/badge/Cypress-15.15.0-04C38E?logo=cypress&logoColor=white)](https://cypress.io)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
 
-## Getting Started
+Suíte de testes E2E desenvolvida como exercício prático de automação, aplicando o padrão **Page Object Model** com Cypress sobre a aplicação Cypress Heroes.
 
-The app is a mono repo that uses npm workspaces. Once you clone the project,
-install the dependencies at the root folder:
+---
 
-```sh
-npm install
+## Sobre o Projeto
+
+Este repositório contém **8 casos de teste automatizados** organizados em 4 suítes, cobrindo os fluxos principais da aplicação: autenticação, listagem de heróis, criação/edição/exclusão de cards e controle de permissões por perfil de usuário.
+
+Os testes foram estruturados com Page Object Model para separar a lógica de interação com a UI da lógica de teste, tornando o código mais legível e fácil de manter.
+
+## Aplicação Testada
+
+O **Cypress Heroes** é uma aplicação full-stack de demonstração criada para praticar automação de testes com Cypress. Ela inclui:
+
+- Front-end em **React + Vite**
+- Back-end em **NestJS + Prisma**
+- Banco de dados relacional via **Prisma ORM**
+- Autenticação com controle de perfis (admin e usuário comum)
+
+---
+
+## Cobertura de Testes
+
+| Suíte | Cenários Cobertos | Casos |
+|---|---|:---:|
+| `login.spec.cy.js` | Login com sucesso, falha por e-mail inválido, falha por usuário inexistente | 3 |
+| `CreateNewHero.cy.js` | Criar novo card de herói, dar like, deletar card | 3 |
+| `HomePage.spec.cy.js` | Exibir lista de heróis após login autenticado | 1 |
+| `Permission.spec.cy.js` | Usuário comum não visualiza botões de criar, editar e deletar | 1 |
+
+**Total: 8 casos de teste · 4 suítes · JavaScript**
+
+---
+
+## Arquitetura — Page Object Model
+
+A suíte usa o padrão POM para desacoplar as interações com a UI da lógica de asserção:
+
+```
+cypress/
+├── e2e/                          # Suítes de teste
+│   ├── login.spec.cy.js
+│   ├── CreateNewHero.cy.js
+│   ├── HomePage.spec.cy.js
+│   └── Permission.spec.cy.js
+├── Pages/                        # Page Objects
+│   ├── HomePage.js               # Ações e asserções da página principal
+│   ├── CreateHeroPage.js         # Ações de criação, like e exclusão de heróis
+│   └── modalLoginPage.js         # Ações do modal de login
+└── fixtures/
+    ├── userData.json             # Dados de usuários (válido, inválido, restrito)
+    └── HeroData.json             # Dados para criação de heróis
 ```
 
-After that a few more things need to be set up (databases and such), to do so run:
+---
 
-```sh
+## Como Executar
+
+### Pré-requisitos
+
+- Node.js 18+
+- npm
+
+### Instalação
+
+```bash
+# Clone o repositório
+git clone https://github.com/patrickzrodrigues/cypress-Test-cy.Heros.git
+cd cypress-Test-cy.Heros
+
+# Instale as dependências
+npm install
+
+# Configure o banco de dados
 npm run setup
 ```
 
+### Iniciando a Aplicação
 
-To launch the app for development, run:
-
-```sh
+```bash
 npm run dev
 ```
 
-This will start both the client and server apps in dev mode. The site will be
-available at http://localhost:3000.
+A aplicação ficará disponível em `http://localhost:3000`.
 
-## App Overview
+### Rodando os Testes
 
-The Cypress Heroes app consists of a frontend client app written in React that
-uses Vite, as well as a backend app that uses NestJS.
+```bash
+# Modo interativo — abre o Cypress Test Runner
+npx cypress open
 
-### React Client App
+# Modo headless — executa todos os testes no terminal
+npx cypress run
 
-The React client app is located in the **client** folder. It is a standard React [Vite](https://vitejs.dev/) app.
-
-Todo: fill out
-
-### NestJS Server App
-
-The server app is in the **server** folder. It is built with the [NestJS](https://nestjs.com/) Node.js framework. It uses [Prisma](https://www.prisma.io/) for the database ORM.
-
-#### Database seeding and resetting
-
-The database is seeded from the **server/prisma/seed.ts** script when you set up the app. If at any time you want to reset the database back to its initial state, run:
-
-```sh
-npm run resetdb
+# Executar uma suíte específica
+npx cypress run --spec 'cypress/e2e/login.spec.cy.js'
 ```
 
-## Environment Variables
+---
 
-The client app uses an environment variable to know what the URL is for the
-backend api named `VITE_API_URL`. It defaults to "http://localhost:3001" for use
-in dev mode, and should be overriden in other environments/modes.
+## Habilidades Demonstradas
+
+- Automação E2E com Cypress em aplicação full-stack real
+- Implementação do padrão Page Object Model (POM)
+- Separação de dados de teste via fixtures JSON
+- Testes de controle de acesso por perfil de usuário
+- Organização de suítes por módulo de negócio
+
+---
+
+Desenvolvido por **Patrick Zachett Rodrigues** · [GitHub](https://github.com/patrickzrodrigues)

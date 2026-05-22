@@ -36,3 +36,12 @@ videos
 
 # OS
 .DS_Store
+
+# Artefatos do Cypress
+cypress/screenshots/
+
+# Configurações locais do editor/ferramentas
+.claude/
+
+# Diretório duplicado
+cypress-heroes-main/
